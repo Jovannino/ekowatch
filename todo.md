@@ -1,0 +1,25 @@
+# Analisi applicazione EcoWatch
+
+- [x] Esaminare struttura del progetto
+- [x] Leggere ekowatch-riepilogo.md per capire l'applicazione
+  - Capito: c'è un frontend web (PWA), nessun backend dedicato nella struttura, API gestite localmente
+- [x] Analizzare file sorgente principali (App.jsx, api.js, offlineQueue.js)
+  - App.jsx: applicazione React con gestione utenti, destinazioni, categorie, template email, coda media, GPS, offline
+  - api.js: client API che si collega a backend su VITE_API_URL (default localhost:4000)
+  - offlineQueue.js: gestione coda offline IndexedDB per media, sincronizzazione quando online
+- [x] Esaminare receiver_new.js (backend/dashboard?)
+  - Backend Express per ricevere segnalazioni, gestire dashboard, inviare email
+  - Supporta autenticazione API key, firma HMAC, dashboard per enti con tag di stato
+  - Porta 4002, gestione upload, nodemailer per email
+- [x] Controllare configurazioni (package.json, vite.config.js)
+  - package.json: dipendenze React, build con Vite, script deploy su VPS (87.106.255.182)
+  - vite.config.js: base './' per deploy su sottocartella
+  - LEGGIMI.txt: guida installazione demo (solo frontend, dati in memoria)
+- [ ] Capire architettura completa: app mobile e backend VPS
+  - Identificare come frontend e backend comunicano
+  - Verificare se ci sono due backend (4000 e 4002)
+  - Capire se l'app mobile è PWA o nativa
+- [ ] Identificare funzionalità e flusso dati
+  - Mappare il flusso: acquisizione → coda → invio → ricezione → dashboard
+  - Comprendere sistema di autenticazione e sicurezza
+- [ ] Documentare conclusioni e struttura dell'applicazione

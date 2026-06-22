@@ -1,0 +1,267 @@
+╔══════════════════════════════════════════════════════════════╗
+║           EKOWATCH - GUIDA INSTALLAZIONE DEMO               ║
+║                                                              ║
+║  Questa guida ti porta dall'apertura dello ZIP al sito       ║
+║  funzionante in pochi minuti.                                ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+════════════════════════════════════════════════════════════════
+ PREREQUISITO: INSTALLARE NODE.JS
+════════════════════════════════════════════════════════════════
+
+Se NON hai Node.js installato:
+
+1. Vai su: https://nodejs.org
+2. Scarica la versione "LTS" (il bottone verde grande)
+3. Installa con tutte le opzioni di default (Next, Next, Next...)
+4. Riavvia il computer
+
+Per verificare che funzioni:
+- Apri il Prompt dei Comandi (cerca "cmd" nel menu Start)
+- Digita: node --version
+- Deve mostrare qualcosa tipo: v20.11.0
+- Digita: npm --version
+- Deve mostrare qualcosa tipo: 10.2.4
+
+Se vedi i numeri di versione, sei a posto!
+
+
+════════════════════════════════════════════════════════════════
+ METODO 1: PROVA IN LOCALE (più facile, 2 minuti)
+════════════════════════════════════════════════════════════════
+
+Questo metodo avvia un server di sviluppo locale. Perfetto
+per provare l'app subito.
+
+PASSO 1 - Estrai lo ZIP
+─────────────────────────
+Estrai il file ekowatch-deploy.zip in una cartella a tua 
+scelta, per esempio:
+
+  C:\ekowatch-demo\
+
+Dentro troverai questi file:
+  C:\ekowatch-demo\
+  ├── src\
+  │   ├── App.jsx          ← L'app EkoWatch
+  │   └── main.jsx         ← Entry point
+  ├── index.html           ← Pagina HTML
+  ├── package.json         ← Dipendenze
+  ├── vite.config.js       ← Configurazione build
+  ├── .htaccess            ← Per deploy su Apache/IONOS
+  └── LEGGIMI.txt          ← Questo file
+
+
+PASSO 2 - Apri il terminale nella cartella
+────────────────────────────────────────────
+Ci sono due modi:
+
+MODO A (più facile):
+  - Apri la cartella C:\ekowatch-demo\ in Esplora File
+  - Clicca sulla barra degli indirizzi in alto (dove c'è il path)
+  - Scrivi: cmd
+  - Premi INVIO
+  → Si apre il Prompt dei Comandi già nella cartella giusta!
+
+MODO B:
+  - Apri il Prompt dei Comandi (cerca "cmd" nel menu Start)
+  - Digita: cd C:\ekowatch-demo
+  - Premi INVIO
+
+
+PASSO 3 - Installa le dipendenze
+──────────────────────────────────
+Nel terminale, digita:
+
+  npm install
+
+Aspetta che finisca (circa 30-60 secondi, scarica i pacchetti).
+Vedrai un messaggio tipo "added 200 packages".
+
+⚠️ Se ricevi errori di rete/proxy, prova:
+  npm install --legacy-peer-deps
+
+
+PASSO 4 - Avvia il server di sviluppo
+───────────────────────────────────────
+Nel terminale, digita:
+
+  npm run dev
+
+Vedrai un messaggio tipo:
+
+  VITE v6.0.5  ready in 500 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://192.168.1.100:5173/
+
+PASSO 5 - Apri nel browser
+────────────────────────────
+Apri il browser e vai su:
+
+  http://localhost:5173
+
+🎉 FATTO! L'app EkoWatch è online!
+
+Credenziali di accesso:
+  Username: mario.r
+  Password: demo
+
+Per fermare il server: premi CTRL+C nel terminale.
+
+💡 BONUS: L'indirizzo "Network" (es: http://192.168.1.100:5173)
+   funziona anche da telefono se sei sulla stessa rete WiFi!
+
+
+════════════════════════════════════════════════════════════════
+ METODO 2: DEPLOY SU WAMP SERVER
+════════════════════════════════════════════════════════════════
+
+Se hai WAMP installato e vuoi che l'app sia accessibile
+come un sito locale permanente.
+
+PASSO 1-3: Come sopra (estrai, apri terminale, npm install)
+
+PASSO 4 - Genera i file statici
+─────────────────────────────────
+Nel terminale, digita:
+
+  npm run build
+
+Questo crea una cartella "dist" con i file ottimizzati:
+  C:\ekowatch-demo\dist\
+  ├── index.html
+  └── assets\
+      ├── index-XXXXX.js
+      └── index-XXXXX.css
+
+
+PASSO 5 - Copia in WAMP
+─────────────────────────
+Copia TUTTO il contenuto della cartella dist\ in una nuova
+cartella dentro WAMP:
+
+  C:\wamp64\www\ekowatch\
+
+Quindi avrai:
+  C:\wamp64\www\ekowatch\index.html
+  C:\wamp64\www\ekowatch\assets\...
+
+
+PASSO 6 - Accedi dal browser
+──────────────────────────────
+Assicurati che WAMP sia avviato (icona verde nel systray).
+Apri il browser e vai su:
+
+  http://localhost/ekowatch
+
+🎉 FATTO! L'app è accessibile come sito locale.
+
+
+════════════════════════════════════════════════════════════════
+ METODO 3: DEPLOY SU IONOS (online)
+════════════════════════════════════════════════════════════════
+
+Per mettere l'app online sul tuo hosting IONOS.
+
+PASSO 1-4: Come Metodo 2 (fino a npm run build)
+
+PASSO 5 - Copia il .htaccess dentro dist
+──────────────────────────────────────────
+Copia il file .htaccess (che trovi nella root del pacchetto)
+dentro la cartella dist\:
+
+  copia da: C:\ekowatch-demo\.htaccess
+  copia in: C:\ekowatch-demo\dist\.htaccess
+
+Questo serve per il routing di Apache.
+
+
+PASSO 6 - Carica su IONOS via FTP
+───────────────────────────────────
+Usa il tuo client FTP (FileZilla, WinSCP, o il File Manager
+del pannello IONOS):
+
+a) Connettiti al tuo hosting IONOS con le credenziali FTP
+   (le trovi nel pannello IONOS sotto "Hosting > Accesso SFTP")
+
+b) Vai nella cartella del dominio (di solito: / oppure /htdocs)
+
+c) Carica TUTTO il contenuto della cartella dist/:
+   - index.html
+   - .htaccess
+   - assets/ (intera cartella)
+
+⚠️ IMPORTANTE: Carica il CONTENUTO di dist/, non la cartella
+   dist/ stessa! Cioè index.html deve essere nella root.
+
+
+PASSO 7 - Verifica
+────────────────────
+Apri il browser e vai sul tuo dominio IONOS:
+
+  https://tuodominio.it
+
+O se usi un sottodominio:
+
+  https://ekowatch.tuodominio.it
+
+🎉 FATTO! L'app è online e accessibile da tutto il mondo!
+
+
+════════════════════════════════════════════════════════════════
+ RISOLUZIONE PROBLEMI
+════════════════════════════════════════════════════════════════
+
+PROBLEMA: "npm: comando non trovato"
+SOLUZIONE: Node.js non è installato. Vedi sezione prerequisiti.
+
+PROBLEMA: npm install dà errori
+SOLUZIONE: Prova "npm install --legacy-peer-deps"
+           Oppure cancella la cartella node_modules e riprova.
+
+PROBLEMA: Pagina bianca su IONOS/WAMP
+SOLUZIONE: 
+  - Controlla che index.html sia nella root del sito
+  - Su IONOS: verifica che .htaccess sia presente
+  - Apri la console del browser (F12 > Console) per vedere errori
+
+PROBLEMA: La pagina funziona ma navigando dà errore 404
+SOLUZIONE: Il file .htaccess non è attivo. Su IONOS verifica
+           che mod_rewrite sia abilitato nel pannello hosting.
+
+PROBLEMA: GPS non funziona
+SOLUZIONE: Il GPS richiede HTTPS (non funziona con http://).
+           Su localhost funziona comunque. Su IONOS assicurati
+           di usare https://
+
+
+════════════════════════════════════════════════════════════════
+ NOTE IMPORTANTI
+════════════════════════════════════════════════════════════════
+
+• Questa è la versione DEMO (solo frontend, senza backend).
+  Le funzionalità di invio file simulano l'invio ma non
+  trasmettono realmente i file.
+
+• I dati (utenti, destinazioni, categorie, sent log) sono
+  in memoria e si resettano ad ogni ricaricamento della pagina.
+
+• Per la versione completa con backend reale, database e
+  invio effettivo dei file, fare riferimento al documento
+  "EkoWatch Specifiche Tecniche" sezioni 3-6.
+
+• Credenziali demo:
+  Username: mario.r
+  Password: demo (qualsiasi password funziona nel prototipo)
+
+
+════════════════════════════════════════════════════════════════
+ CONTATTI & SUPPORTO
+════════════════════════════════════════════════════════════════
+
+Per domande sull'installazione o sullo sviluppo del progetto,
+fare riferimento alla documentazione tecnica allegata.
+
+EkoWatch v2.0 - Environmental Monitoring System

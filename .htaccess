@@ -1,0 +1,29 @@
+# EkoWatch - Apache SPA routing
+# Copia questo file nella root del sito su IONOS (nella cartella dist/ dopo il build)
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Se il file o la directory esiste, servilo direttamente
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # Altrimenti, manda tutto a index.html (SPA routing)
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Cache per risorse statiche
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+</IfModule>
+
+# Compressione gzip
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
